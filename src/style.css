@@ -1,0 +1,47 @@
+/* Importation des fonts Google (Inter & Fira Code) */
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-300 font-sans antialiased;
+    /* Empêche le rebond du scroll sur Mac pour une app plus "native" */
+    overscroll-behavior: none;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply text-white font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Effet de verre (Glassmorphism) selon le guide */
+  .glass-panel {
+    @apply bg-slate-900/60 backdrop-blur-xl border border-white/10;
+  }
+
+  /* Bouton Primaire (Gradient Blue-Cyan) */
+  .btn-primary {
+    @apply px-6 py-3 rounded-2xl bg-gradient-primary text-white font-bold 
+           transition-all duration-300 hover:scale-105 hover:shadow-glow active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  /* Texte avec gradient animé */
+  .text-gradient-animated {
+    background: linear-gradient(90deg, #60a5fa 0%, #22d3ee 50%, #60a5fa 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 3s linear infinite;
+  }
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
